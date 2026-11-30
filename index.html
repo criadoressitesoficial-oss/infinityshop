@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INFINITY SHOP SHOPEE | Achadinhos, Ofertas e Seleção de Produtos</title>
+  <meta
+    name="description"
+    content="INFINITY SHOP SHOPEE — Vitrine de achadinhos, ofertas e produtos novos e selecionados divulgados no TikTok com links diretos para compra."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="site-header" id="topo">
+    <div class="container header-bar">
+      <a href="#topo" class="brand-link" aria-label="INFINITY SHOP SHOPEE">
+        <span class="logo-circle-box">
+          <img
+            src="https://i.ibb.co/rKqtxLmt/Log-tipo-Infinity-Shop-com-Shopee-removebg-preview.png"
+            alt="Logo INFINITY SHOP SHOPEE"
+            class="header-logo"
+          />
+        </span>
+        <div class="brand-text">
+          <strong>INFINITY SHOP SHOPEE</strong>
+          <span>Achadinhos &amp; Ofertas</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#ofertas-imperdiveis">Ofertas Imperdíveis</a>
+        <a href="#vitrine-produtos">Produtos</a>
+        <a href="#rodape">Sobre &amp; TikTok</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn search-toggle-btn"
+          id="openSearchBtn"
+          aria-label="Abrir busca de produtos"
+          aria-expanded="false"
+          aria-controls="headerSearchDrawer"
+        >
+          🔍
+        </button>
+        <a
+          href="https://www.tiktok.com/@infinityshopshopee?is_from_webapp=1&sender_device=pc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tiktok-pill"
+        >
+          TikTok @infinityshopshopee
+        </a>
+        <button
+          type="button"
+          class="icon-btn menu-toggle-btn"
+          id="menuToggleBtn"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE PESQUISA NO CABEÇALHO -->
+    <div class="header-search-drawer" id="headerSearchDrawer" hidden>
+      <div class="container search-drawer-inner">
+        <input
+          type="search"
+          id="headerSearchInput"
+          placeholder="Buscar produto pelo nome, categoria ou tag..."
+          aria-label="Buscar produto pelo nome, categoria ou tag"
+        />
+        <button type="button" class="clear-search-btn" id="clearSearchBtn">Limpar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PERFIL: BANNER NO TOPO + LOGO CIRCULAR SOBREPONDO A BASE DO BANNER -->
+    <section class="profile-hero">
+      <div class="container">
+        <div class="profile-card">
+          <div class="banner-box">
+            <img
+              src="https://i.ibb.co/JNhRJd4/Achadinhos-da-Shopee-em-destaque.png"
+              alt="Banner oficial INFINITY SHOP SHOPEE — Achadinhos da Shopee em destaque"
+              class="banner-img"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="profile-body">
+            <div class="avatar-ring-wrap">
+              <div class="avatar-circle">
+                <img
+                  src="https://i.ibb.co/rKqtxLmt/Log-tipo-Infinity-Shop-com-Shopee-removebg-preview.png"
+                  alt="Logo circular INFINITY SHOP SHOPEE"
+                  class="avatar-logo-img"
+                />
+              </div>
+            </div>
+
+            <div class="profile-copy">
+              <span class="profile-tag">VITRINE OFICIAL DO PERFIL • PRODUTOS NOVOS E SELECIONADOS</span>
+              <h1>Os melhores achadinhos estão aqui!</h1>
+              <p class="profile-subtitle">
+                Vitrine independente de achadinhos e ofertas selecionadas. Não realizamos vendas diretas por aqui: ao clicar em qualquer produto, você é redirecionado com segurança para finalizar a compra diretamente na Shopee.
+              </p>
+
+              <div class="profile-cta-row">
+                <a href="#vitrine-produtos" class="btn-primary-orange">
+                  EXPLORAR PRODUTOS
+                </a>
+                <a
+                  href="https://www.tiktok.com/@infinityshopshopee?is_from_webapp=1&sender_device=pc"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary-blue"
+                >
+                  Ver Vídeos no TikTok
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO EXCLUSIVA: OFERTAS IMPERDÍVEIS -->
+    <section class="imperdiveis-section" id="ofertas-imperdiveis" aria-labelledby="imperdiveisTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mini-kicker">SELEÇÃO ESPECIAL</span>
+            <h2 id="imperdiveisTitle">OFERTAS IMPERDÍVEIS</h2>
+          </div>
+          <div class="section-head-right">
+            <span class="counter-badge" id="imperdiveisCount">0 itens</span>
+            <div class="carousel-controls" id="imperdiveisControls" aria-label="Controles do carrossel de ofertas">
+              <button type="button" class="carousel-nav-btn" id="prevImperdivelBtn" aria-label="Oferta anterior">‹</button>
+              <button type="button" class="carousel-nav-btn" id="nextImperdivelBtn" aria-label="Próxima oferta">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="imperdiveisGrid"></div>
+      </div>
+    </section>
+
+    <!-- VITRINE PRINCIPAL COM FILTROS DE CATEGORIA E BUSCA -->
+    <section class="vitrine-section" id="vitrine-produtos" aria-labelledby="vitrineTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mini-kicker">CATÁLOGO DE LINKS</span>
+            <h2 id="vitrineTitle">Vitrine de Produtos</h2>
+          </div>
+          <span class="counter-badge" id="catalogCounter">Produtos novos e selecionados</span>
+        </div>
+
+        <div class="controls-toolbar">
+          <div class="search-box-wrap">
+            <label for="catalogSearchInput" class="sr-only">Pesquisar produto pelo nome</label>
+            <input
+              type="search"
+              id="catalogSearchInput"
+              placeholder="Pesquisar produto pelo nome..."
+            />
+          </div>
+
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Categorias de produtos">
+            <button type="button" class="cat-pill is-active" data-category="Todos os produtos">Todos os produtos</button>
+            <button type="button" class="cat-pill" data-category="Tecnologia">Tecnologia</button>
+            <button type="button" class="cat-pill" data-category="Casa e decoração">Casa e decoração</button>
+            <button type="button" class="cat-pill" data-category="Cozinha">Cozinha</button>
+            <button type="button" class="cat-pill" data-category="Beleza">Beleza</button>
+            <button type="button" class="cat-pill" data-category="Moda e acessórios">Moda e acessórios</button>
+            <button type="button" class="cat-pill" data-category="Utilidades domésticas">Utilidades domésticas</button>
+            <button type="button" class="cat-pill" data-category="Eletrônicos">Eletrônicos</button>
+            <button type="button" class="cat-pill" data-category="Ofertas especiais">Ofertas especiais</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <nav class="pagination-bar" id="paginationBar" aria-label="Partes da vitrine"></nav>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <strong>Nenhum produto encontrado para este filtro.</strong>
+          <p>
+            Tente outro termo na busca, troque de categoria ou clique no botão abaixo para ver tudo.
+          </p>
+          <button type="button" class="reset-filters-btn" id="resetFiltersBtn">
+            Mostrar todos os produtos
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="site-footer" id="rodape">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-brand-top">
+          <span class="logo-circle-box is-footer">
+            <img
+              src="https://i.ibb.co/rKqtxLmt/Log-tipo-Infinity-Shop-com-Shopee-removebg-preview.png"
+              alt="Logo INFINITY SHOP SHOPEE"
+              class="footer-logo"
+            />
+          </span>
+          <div>
+            <strong>INFINITY SHOP SHOPEE</strong>
+            <p>Seleção de achadinhos, utilidades e ofertas divulgadas nos vídeos do TikTok.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-links-col">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#topo">Início</a></li>
+          <li><a href="#ofertas-imperdiveis">Ofertas Imperdíveis</a></li>
+          <li><a href="#vitrine-produtos">Vitrine de Produtos</a></li>
+          <li>
+            <a
+              href="https://www.tiktok.com/@infinityshopshopee?is_from_webapp=1&sender_device=pc"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              TikTok (@infinityshopshopee)
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-disclaimer">
+        <h3>Aviso Importante</h3>
+        <p>
+          A Infinity Shop é uma vitrine independente de curadoria e divulgação de achadinhos e ofertas. Não realizamos vendas diretas nem entregas: todos os produtos listados direcionam você diretamente para o site ou aplicativo oficial da Shopee, onde a compra é concluída com total segurança. Não somos uma loja oficial da Shopee.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear">2026</span> INFINITY SHOP SHOPEE. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

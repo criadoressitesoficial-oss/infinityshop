@@ -1265,16 +1265,17 @@
     });
   }
 
-  if (openSearchBtn && headerSearchDrawer) {
+  if (openSearchBtn && headerSearchInput) {
     openSearchBtn.addEventListener("click", () => {
-      const isHidden = headerSearchDrawer.hasAttribute("hidden");
-      if (isHidden) {
+      if (headerSearchDrawer) {
         headerSearchDrawer.removeAttribute("hidden");
-        openSearchBtn.setAttribute("aria-expanded", "true");
-        if (headerSearchInput) headerSearchInput.focus();
-      } else {
-        headerSearchDrawer.setAttribute("hidden", "");
-        openSearchBtn.setAttribute("aria-expanded", "false");
+      }
+      headerSearchInput.focus();
+      if (searchQuery) {
+        const vitrine = document.getElementById("vitrine-produtos");
+        if (vitrine) {
+          vitrine.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
     });
   }
@@ -1287,7 +1288,7 @@
       .trim();
   }
 
-  function syncSearchInputs(value) {
+  function syncSearchInputs(value, scrollToResults = false) {
     searchQuery = normalizeText(value);
     currentPage = 1;
     if (headerSearchInput && headerSearchInput.value !== value) {
@@ -1296,24 +1297,35 @@
     if (catalogSearchInput && catalogSearchInput.value !== value) {
       catalogSearchInput.value = value;
     }
-    renderCatalog(false);
+    renderCatalog(scrollToResults);
   }
 
   if (headerSearchInput) {
     headerSearchInput.addEventListener("input", (e) => {
-      syncSearchInputs(e.target.value);
+      syncSearchInputs(e.target.value, false);
+    });
+    headerSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        headerSearchInput.blur();
+        const vitrine = document.getElementById("vitrine-produtos");
+        if (vitrine) {
+          vitrine.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
     });
   }
 
   if (catalogSearchInput) {
     catalogSearchInput.addEventListener("input", (e) => {
-      syncSearchInputs(e.target.value);
+      syncSearchInputs(e.target.value, false);
     });
   }
 
   if (clearSearchBtn) {
     clearSearchBtn.addEventListener("click", () => {
-      syncSearchInputs("");
+      syncSearchInputs("", false);
+      if (headerSearchInput) headerSearchInput.focus();
     });
   }
 

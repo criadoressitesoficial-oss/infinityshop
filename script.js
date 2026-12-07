@@ -1376,55 +1376,7 @@ const ITEMS_PER_PAGE = 8; // 2 fileiras completas de 4 cards por parte
       badge: "Destaque",
       imperdivel: true
     }
-  ,
-    {
-      id: 115,
-      name: "Camisola Sexy Feminina Feita de Malha Transparente com Renda Bordada 2CTG",
-      description: "Camisola feminina delicada em malha transparente com detalhes em renda bordada para momentos especiais.",
-      image: "https://i.ibb.co/dshTfCdj/sg-11134201-825as-mqcgpnmespvldf.webp",
-      price: "",
-      promoPrice: "",
-      category: "Moda e acessórios",
-      affiliateLink: "https://s.shopee.com.br/4VevdemLl7",
-      badge: "Novidades",
-      imperdivel: false
-    },
-    {
-      id: 116,
-      name: "20 Cofrinhos Papelão 6x9,5cm para personalizar, Cofres e Cofrinho para Lembrancinhas",
-      description: "Kit com 20 cofrinhos de papelão 6x9,5cm prontos para personalizar e usar como lembrancinhas de festas e eventos.",
-      image: "https://i.ibb.co/994wBrCf/a05edc90ae438b59132fa40d0ae7b609.webp",
-      price: "",
-      promoPrice: "",
-      category: "Utilidades domésticas",
-      affiliateLink: "https://s.shopee.com.br/AUw8nLhjUC",
-      badge: "Achadinho",
-      imperdivel: false
-    },
-    {
-      id: 117,
-      name: "Gaita Harmônica Blues Swan Em Dó C 20 Vozes Diatônica TOP",
-      description: "Gaita harmônica diatônica Swan afinada em Dó (C) com 20 vozes, ideal para iniciantes e músicos de blues, folk e pop.",
-      image: "https://i.ibb.co/LDHXkjGJ/f16f884eac19462439d7f1d7d69ca25d.webp",
-      price: "",
-      promoPrice: "",
-      category: "Ofertas especiais",
-      affiliateLink: "https://s.shopee.com.br/3B9Y43wLXc",
-      badge: "Destaque",
-      imperdivel: true
-    },
-    {
-      id: 118,
-      name: "Escultura Casal Infinito Decorativa Minimalista | Estátua para Sala | Quarto | Aparador | Office | Presente Romântico",
-      description: "Escultura decorativa minimalista de casal infinito para sala, quarto, aparador ou escritório, ótima opção de presente.",
-      image: "https://i.ibb.co/qLCCBT1w/br-11134207-820lr-mtie4huz81duf7.webp",
-      price: "",
-      promoPrice: "",
-      category: "Casa e decoração",
-      affiliateLink: "https://s.shopee.com.br/3B9Y4AKSVC",
-      badge: "Destaque",
-      imperdivel: false
-    }
+  
   ];
 
 

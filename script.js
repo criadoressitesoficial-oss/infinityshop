@@ -4,7 +4,7 @@
   // ---------------------------------------------------------------------------
   // CADASTRO CENTRALIZADO DE PRODUTOS — INFINITY SHOP SHOPEE
   // ---------------------------------------------------------------------------
-  const ITEMS_PER_PAGE = 12; // 3 fileiras de 4 cards por parte
+const ITEMS_PER_PAGE = 8; // 2 fileiras completas de 4 cards por parte
 
   const PRODUCTS = [
     {
@@ -1206,6 +1206,175 @@
       affiliateLink: "https://s.shopee.com.br/6fjGluimZY",
       badge: "Destaque",
       imperdivel: true
+    },
+    {
+      id: 101,
+      name: "Rodo de Silicone Para Limpeza de Piso Vidros Com Gancho Secos e Molhados Uso Duplo Vassoura Mágica",
+      description: "Rodo mágico de silicone para limpeza eficiente de pisos, vidros e superfícies secas ou molhadas com gancho para pendurar.",
+      image: "https://i.ibb.co/5XJbSXGZ/sg-11134201-7rfho-m9apba83dk8986.webp",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/6L6YszPCQZ",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 102,
+      name: "MEGA HIDRATAÇÃO OURO MARROQUINO EFEITO TEIA | ANTIFRIZZ | ÓLEOS MILAGROSOS | FINA MARIA PROFESSIONAL",
+      description: "Máscara capilar com efeito teia e óleos milagrosos da Fina Maria Professional para hidratação intensa e controle do frizz.",
+      image: "https://i.ibb.co/TMjBG66n/sg-11134201-8259h-mvrwlketvcw589.webp",
+      price: "",
+      promoPrice: "",
+      category: "Beleza",
+      affiliateLink: "https://s.shopee.com.br/AAJHS7HNyE",
+      badge: "Destaque",
+      imperdivel: true
+    },
+    {
+      id: 103,
+      name: "Creatina Suplemento Monohidratada em Pó 100% Pura Importada - Soldiers Nutrition",
+      description: "Creatina monohidratada 100% pura da Soldiers Nutrition em pó para suporte à força, desempenho e rotina de treinos.",
+      image: "https://i.ibb.co/QFqYPdbG/br-11134207-820m9-mpwm1rqctatfc5.webp",
+      price: "",
+      promoPrice: "",
+      category: "Ofertas especiais",
+      affiliateLink: "https://s.shopee.com.br/6fjPHlxUK6",
+      badge: "Mais procurados",
+      imperdivel: true
+    },
+    {
+      id: 104,
+      name: "Hidrabene Protetor Solar Clareador Facial 70 FPS",
+      description: "Protetor solar facial Hidrabene com alta proteção FPS 70 e ação clareadora para uniformizar o tom da pele no dia a dia.",
+      image: "https://i.ibb.co/vv39sF1V/br-11134207-820m1-mvp0dwbg6jgg0a.webp",
+      price: "",
+      promoPrice: "",
+      category: "Beleza",
+      affiliateLink: "https://s.shopee.com.br/6VPz5XRIyG",
+      badge: "Novidades",
+      imperdivel: false
+    }
+  ,
+    {
+      id: 105,
+      name: "Tio Patinhas Segurando Sacos de Dinheiro 20cm Action Figure Colecionável e Presente",
+      description: "Action figure colecionável do Tio Patinhas com 20cm segurando sacos de dinheiro, ideal para decoração e presente.",
+      image: "https://i.ibb.co/PvfSyF98/br-11134207-7r98o-lt5w2tecwkz652.webp",
+      price: "",
+      promoPrice: "",
+      category: "Casa e decoração",
+      affiliateLink: "https://s.shopee.com.br/9KkBLqI94L",
+      badge: "Destaque",
+      imperdivel: true
+    },
+    {
+      id: 106,
+      name: "Estatueta Gato Egípcio Bastet Deusa Fertilidade Gr. Egito Faraó - Branco ou Preto",
+      description: "Estatueta decorativa do gato egípcio Bastet disponível nas cores branco ou preto para compor ambientes.",
+      image: "https://i.ibb.co/0VtNBHhq/br-11134207-820m9-mtst436u5reqb1.webp",
+      price: "",
+      promoPrice: "",
+      category: "Casa e decoração",
+      affiliateLink: "https://s.shopee.com.br/3LSyCtudSS",
+      badge: "Novidades",
+      imperdivel: false
+    },
+    {
+      id: 107,
+      name: "Bateria Eletrônica Musical 9 Pads 6 Drums 5 Metal 2 Pedais e 2 Baquetas",
+      description: "Bateria eletrônica portátil com 9 pads, 2 pedais e 2 baquetas para treinar ritmo e tocar em qualquer lugar.",
+      image: "https://i.ibb.co/6c5zdrXh/br-11134207-7r98o-ln6jrj8vvjzvdd.webp",
+      price: "",
+      promoPrice: "",
+      category: "Eletrônicos",
+      affiliateLink: "https://s.shopee.com.br/9pgRx2HpZ8",
+      badge: "Oferta",
+      imperdivel: true
+    },
+    {
+      id: 108,
+      name: "Jogo Educativo Madeira Crescer Pega Pompom Montessori Pedagógico - Nig Brinquedos",
+      description: "Jogo educativo Montessori em madeira da Nig Brinquedos para estimular coordenação motora, cores e aprendizado infantil.",
+      image: "https://i.ibb.co/27XWHM4w/br-11134207-820m4-mw02ka5h4w02a8.webp",
+      price: "",
+      promoPrice: "",
+      category: "Ofertas especiais",
+      affiliateLink: "https://s.shopee.com.br/5LE2arssdq",
+      badge: "Destaque",
+      imperdivel: false
+    },
+    {
+      id: 109,
+      name: "Barbante Malu 8/4 Colorido Fio Tex 295 Linha Crochê Artesanato Tricô Algodão Escolha a Cor Criativo",
+      description: "Barbante colorido de algodão Tex 295 para trabalhos manuais de crochê, tricô e artesanato criativo.",
+      image: "https://i.ibb.co/dspPv0pn/br-11134207-820le-msbmixsdocue0c.webp",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/2qWhcMMVvT",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 110,
+      name: "Nissan Skyline GTR R34 Miniatura Colecionável",
+      description: "Miniatura colecionável detalhada do clássico Nissan Skyline GT-R R34 para entusiastas e decoração.",
+      image: "https://i.ibb.co/FbYWv3Vb/sg-11134201-821f8-mh14l6yhfbbi53.webp",
+      price: "",
+      promoPrice: "",
+      category: "Ofertas especiais",
+      affiliateLink: "https://s.shopee.com.br/1W1K1z3ZUV",
+      badge: "Mais procurados",
+      imperdivel: true
+    },
+    {
+      id: 111,
+      name: "Barbante EuroRoma 600g Nº8 Ecológico para Crochê, Tricô, Artesanato - Cores",
+      description: "Barbante ecológico EuroRoma 600g fio Nº8 macio e resistente para crochê, tricô, tapetes e artesanato.",
+      image: "https://i.ibb.co/fY5XCpRf/br-11134207-820mh-mnu872r0gmx0bc.webp",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/9pgRxNE5lU",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 112,
+      name: "Chaveiro Tijolinho – Lembrancinha Ideal para Festas Infantis, Brindes ou Eventos Corporativos",
+      description: "Chaveiro criativo em formato de tijolinho, ideal para lembrancinhas de festas infantis, brindes e eventos.",
+      image: "https://i.ibb.co/yF20P2JR/br-11134207-7r98o-mdq2lzhjdolt5e.webp",
+      price: "",
+      promoPrice: "",
+      category: "Moda e acessórios",
+      affiliateLink: "https://s.shopee.com.br/8VB4MzmLhu",
+      badge: "Novidades",
+      imperdivel: false
+    },
+    {
+      id: 113,
+      name: "Fio Linha Amigurumi Círculo 125g 254m 100% Algodão Crochê",
+      description: "Fio Amigurumi Círculo 125g (254m) 100% algodão mercerizado para crochê e confecção de bonecos.",
+      image: "https://i.ibb.co/prZCmwSn/br-11134207-7r98o-lsftwmvq20b1e0.webp",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/3LSyDzTEdm",
+      badge: "Mais procurados",
+      imperdivel: false
+    },
+    {
+      id: 114,
+      name: "Boneco Dobby Harry Potter 15cm – Impresso em 3D",
+      description: "Boneco colecionável do Dobby (Harry Potter) com 15cm produzido em impressão 3D para fãs e decoração.",
+      image: "https://i.ibb.co/4g5h4FJp/br-11134207-820lh-mmwnf94mwqgy36.webp",
+      price: "",
+      promoPrice: "",
+      category: "Casa e decoração",
+      affiliateLink: "https://s.shopee.com.br/6q2qOWiDTx",
+      badge: "Destaque",
+      imperdivel: true
     }
   ];
 
@@ -1404,7 +1573,7 @@
             rel="noopener noreferrer"
             class="buy-now-btn"
           >
-            COMPRAR AGORA
+            COMPRAR AGORA NA SHOPEE
           </a>
         </div>
       </article>

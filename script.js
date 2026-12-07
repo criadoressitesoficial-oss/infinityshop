@@ -1356,7 +1356,7 @@ const ITEMS_PER_PAGE = 8; // 2 fileiras completas de 4 cards por parte
       id: 113,
       name: "Fio Linha Amigurumi Círculo 125g 254m 100% Algodão Crochê",
       description: "Fio Amigurumi Círculo 125g (254m) 100% algodão mercerizado para crochê e confecção de bonecos.",
-      image: "https://i.ibb.co/prZCmwSn/br-11134207-7r98o-lsftwmvq20b1e0.webp",
+      image: "https://i.ibb.co/35wY47f3/images-1.jpg",
       price: "",
       promoPrice: "",
       category: "Utilidades domésticas",

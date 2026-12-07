@@ -4,7 +4,7 @@
   // ---------------------------------------------------------------------------
   // CADASTRO CENTRALIZADO DE PRODUTOS — INFINITY SHOP SHOPEE
   // ---------------------------------------------------------------------------
-const ITEMS_PER_PAGE = 8; // 2 fileiras completas de 4 cards por parte
+  const ITEMS_PER_PAGE = 8; // 2 fileiras completas de 4 cards por parte
 
   const PRODUCTS = [
     {
@@ -1254,8 +1254,7 @@ const ITEMS_PER_PAGE = 8; // 2 fileiras completas de 4 cards por parte
       affiliateLink: "https://s.shopee.com.br/6VPz5XRIyG",
       badge: "Novidades",
       imperdivel: false
-    }
-  ,
+    },
     {
       id: 105,
       name: "Tio Patinhas Segurando Sacos de Dinheiro 20cm Action Figure Colecionável e Presente",
@@ -1376,9 +1375,7 @@ const ITEMS_PER_PAGE = 8; // 2 fileiras completas de 4 cards por parte
       badge: "Destaque",
       imperdivel: true
     }
-  
   ];
-
 
   const catalog = Array.isArray(PRODUCTS) ? PRODUCTS : [];
   const LOGO_FALLBACK = "https://i.ibb.co/rKqtxLmt/Log-tipo-Infinity-Shop-com-Shopee-removebg-preview.png";

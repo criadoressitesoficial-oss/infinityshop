@@ -1378,6 +1378,15 @@
   ];
 
   const catalog = Array.isArray(PRODUCTS) ? PRODUCTS : [];
+  const LOGO_CANDIDATES = [
+    "./logo.jpg",
+    "./logo.png",
+    "./logo.webp",
+    "./favicon.jpg",
+    "./favicon.png",
+    "./imagem-logo.jpg",
+    "./banner.jpg"
+  ];
   const LOGO_FALLBACK = "./banner.jpg";
 
   let activeCategory = "Todos os produtos";
@@ -1387,11 +1396,141 @@
   let carouselStepFn = null;
 
   // ---------------------------------------------------------------------------
+  // DETECÇÃO AUTOMÁTICA DA LOGO NOS ARQUIVOS DA PASTA
+  // ---------------------------------------------------------------------------
+  function aplicarLogoValida(src) {
+    document.querySelectorAll("[data-logo-img]").forEach((img) => {
+      if (img.getAttribute("src") !== src) {
+        img.setAttribute("src", src);
+      }
+    });
+    ["siteFavicon", "siteShortcutIcon", "siteAppleIcon"].forEach((id) => {
+      const link = document.getElementById(id);
+      if (link) {
+        link.setAttribute("href", src);
+      }
+    });
+  }
+
+  function resolverLogoAutomatica() {
+    const imgs = Array.from(document.querySelectorAll("[data-logo-img]"));
+    if (!imgs.length) return;
+
+    const testarCandidato = (index) => {
+      if (index >= LOGO_CANDIDATES.length) {
+        aplicarLogoValida(LOGO_FALLBACK);
+        return;
+      }
+
+      const candidato = LOGO_CANDIDATES[index];
+      const probe = new Image();
+      probe.onload = () => {
+        if (probe.naturalWidth > 0) {
+          aplicarLogoValida(candidato);
+        } else {
+          testarCandidato(index + 1);
+        }
+      };
+      probe.onerror = () => {
+        testarCandidato(index + 1);
+      };
+      probe.src = candidato;
+    };
+
+    testarCandidato(0);
+  }
+
+  resolverLogoAutomatica();
+
+  // ---------------------------------------------------------------------------
   // ANO ATUAL NO RODAPÉ
   // ---------------------------------------------------------------------------
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // ---------------------------------------------------------------------------
+  // RETORNO AO TOPO COM ATUALIZAÇÃO AO CLICAR NA LOGO OU NO BANNER
+  // ---------------------------------------------------------------------------
+  const voltarInicioAtualizando = (event) => {
+    event.preventDefault();
+    const urlLimpa = `${window.location.origin}${window.location.pathname}#topo`;
+    window.location.replace(urlLimpa);
+    window.location.reload();
+  };
+
+  [".brand-link", ".logo-circle-box", ".banner-box", ".banner-img"].forEach((seletor) => {
+    document.querySelectorAll(seletor).forEach((elemento) => {
+      elemento.addEventListener("click", voltarInicioAtualizando);
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // MODAL DE ZOOM DO PRODUTO AO CLICAR NA IMAGEM OU NO CONTEÚDO DO CARD
+  // ---------------------------------------------------------------------------
+  const modal = document.getElementById("productZoomModal");
+  const backdrop = document.getElementById("zoomModalBackdrop");
+  const closeBtn = document.getElementById("zoomModalClose");
+  const zoomImg = document.getElementById("zoomModalImg");
+  const zoomCategory = document.getElementById("zoomModalCategory");
+  const zoomTitle = document.getElementById("zoomModalTitle");
+  const zoomDesc = document.getElementById("zoomModalDesc");
+  const zoomBuyBtn = document.getElementById("zoomModalBuyBtn");
+
+  if (modal && zoomImg && zoomBuyBtn) {
+    const abrirZoomDoCard = (card) => {
+      const imgEl = card.querySelector(".product-thumb-wrap img") || card.querySelector("img");
+      const catEl = card.querySelector(".product-category");
+      const titleEl = card.querySelector(".product-title");
+      const descEl = card.querySelector(".product-desc");
+      const buyEl = card.querySelector(".buy-now-btn");
+
+      zoomImg.src = imgEl ? imgEl.currentSrc || imgEl.src : "";
+      zoomImg.alt = imgEl ? imgEl.alt || (titleEl ? titleEl.textContent.trim() : "") : "";
+      if (zoomCategory) zoomCategory.textContent = catEl ? catEl.textContent.trim() : "";
+      if (zoomTitle) zoomTitle.textContent = titleEl ? titleEl.textContent.trim() : "";
+      if (zoomDesc) zoomDesc.textContent = descEl ? descEl.textContent.trim() : "";
+
+      if (buyEl) {
+        zoomBuyBtn.textContent = buyEl.textContent.trim() || "COMPRAR AGORA NA SHOPEE";
+        if (buyEl.href) zoomBuyBtn.href = buyEl.href;
+        zoomBuyBtn.target = buyEl.target || "_blank";
+        zoomBuyBtn.rel = buyEl.rel || "noopener noreferrer";
+      }
+
+      modal.hidden = false;
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+
+    const fecharZoom = () => {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest(".buy-now-btn") && !event.target.closest("#productZoomModal")) {
+        return;
+      }
+      const card = event.target.closest(".product-card");
+      if (!card) return;
+      if (
+        event.target.closest(".product-thumb-wrap") ||
+        event.target.closest(".product-content") ||
+        event.target === card
+      ) {
+        event.preventDefault();
+        abrirZoomDoCard(card);
+      }
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", fecharZoom);
+    if (backdrop) backdrop.addEventListener("click", fecharZoom);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) fecharZoom();
+    });
   }
 
   // ---------------------------------------------------------------------------
@@ -1504,7 +1643,9 @@
     if (headerSearchInput) headerSearchInput.value = "";
     if (catalogSearchInput) catalogSearchInput.value = "";
     categoryPills.forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-category") === "Todos os produtos");
+      const isAll = btn.getAttribute("data-category") === "Todos os produtos";
+      btn.classList.toggle("is-active", isAll);
+      btn.setAttribute("aria-selected", String(isAll));
     });
     renderCatalog(false);
   }
@@ -1515,8 +1656,12 @@
 
   categoryPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      categoryPills.forEach((btn) => btn.classList.remove("is-active"));
+      categoryPills.forEach((btn) => {
+        btn.classList.remove("is-active");
+        btn.setAttribute("aria-selected", "false");
+      });
       pill.classList.add("is-active");
+      pill.setAttribute("aria-selected", "true");
       activeCategory = pill.getAttribute("data-category") || "Todos os produtos";
       currentPage = 1;
       renderCatalog(false);
@@ -1524,7 +1669,7 @@
   });
 
   // ---------------------------------------------------------------------------
-  // RENDERIZAÇÃO DOS CARDS, CARROSSEL E PAGINAÇÃO DINÂMICA
+  // RENDERIZAÇÃO DOS CARDS, CARROSSEL EM LOOP INFINITO E PAGINAÇÃO DINÂMICA
   // ---------------------------------------------------------------------------
   function buildProductCard(item) {
     const hasPromo = Boolean(item.promoPrice && String(item.promoPrice).trim());
@@ -1581,74 +1726,85 @@
 
   function startImperdiveisCarousel(container, track) {
     if (imperdiveisTimer) {
-      clearInterval(imperdiveisTimer);
+      cancelAnimationFrame(imperdiveisTimer);
       imperdiveisTimer = null;
     }
 
-    let index = 0;
+    const originais = Array.from(track.querySelectorAll(".product-card"));
+    if (!originais.length) return;
 
-    const getVisibleCount = () => {
-      if (window.innerWidth <= 560) return 1;
-      if (window.innerWidth <= 900) return 2;
-      return 3;
+    if (!track.dataset.loopClonado) {
+      originais.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      });
+      track.dataset.loopClonado = "true";
+    }
+
+    track.style.transition = "none";
+
+    let posX = 0;
+    let pausado = false;
+    const velocidade = 0.65;
+
+    const getGap = () => (window.innerWidth <= 900 ? 14 : 20);
+
+    const getPasso = () => {
+      const primeiro = track.querySelector(".product-card");
+      if (!primeiro) return 0;
+      return primeiro.getBoundingClientRect().width + getGap();
     };
 
-    const updatePosition = () => {
-      const cards = track.querySelectorAll(".product-card");
-      if (!cards.length) return;
+    const getLarguraOriginais = () => getPasso() * originais.length;
 
-      const visible = getVisibleCount();
-      const maxIndex = Math.max(0, cards.length - visible);
-      if (index > maxIndex) {
-        index = 0;
+    const aplicarPosicao = () => {
+      const larguraLoop = getLarguraOriginais();
+      if (larguraLoop > 0) {
+        if (posX >= larguraLoop) posX -= larguraLoop;
+        if (posX < 0) posX += larguraLoop;
       }
-      if (index < 0) {
-        index = maxIndex;
-      }
-
-      const firstCard = cards[0];
-      const gap = window.innerWidth <= 900 ? 14 : 20;
-      const step = firstCard.getBoundingClientRect().width + gap;
-      track.style.transform = `translateX(-${index * step}px)`;
+      track.style.transform = `translate3d(${-posX}px, 0, 0)`;
     };
 
-    const stepBy = (delta) => {
-      const cards = track.querySelectorAll(".product-card");
-      const visible = getVisibleCount();
-      const maxIndex = Math.max(0, cards.length - visible);
-      if (maxIndex === 0) return;
-
-      if (delta > 0) {
-        index = index >= maxIndex ? 0 : index + 1;
-      } else {
-        index = index <= 0 ? maxIndex : index - 1;
+    const animar = () => {
+      if (!pausado) {
+        posX += velocidade;
+        aplicarPosicao();
       }
-      updatePosition();
-    };
-
-    const restartTimer = () => {
-      if (imperdiveisTimer) clearInterval(imperdiveisTimer);
-      imperdiveisTimer = setInterval(() => stepBy(1), 3500);
+      imperdiveisTimer = requestAnimationFrame(animar);
     };
 
     carouselStepFn = (delta) => {
-      stepBy(delta);
-      restartTimer();
+      posX += delta * getPasso();
+      aplicarPosicao();
     };
 
-    restartTimer();
+    imperdiveisTimer = requestAnimationFrame(animar);
 
     if (!container.dataset.carouselBound) {
       container.dataset.carouselBound = "true";
       container.addEventListener("mouseenter", () => {
-        if (imperdiveisTimer) clearInterval(imperdiveisTimer);
+        pausado = true;
       });
-      container.addEventListener("mouseleave", restartTimer);
-      container.addEventListener("touchstart", () => {
-        if (imperdiveisTimer) clearInterval(imperdiveisTimer);
-      }, { passive: true });
-      container.addEventListener("touchend", restartTimer, { passive: true });
-      window.addEventListener("resize", updatePosition);
+      container.addEventListener("mouseleave", () => {
+        pausado = false;
+      });
+      container.addEventListener(
+        "touchstart",
+        () => {
+          pausado = true;
+        },
+        { passive: true }
+      );
+      container.addEventListener(
+        "touchend",
+        () => {
+          pausado = false;
+        },
+        { passive: true }
+      );
+      window.addEventListener("resize", aplicarPosicao);
     }
   }
 

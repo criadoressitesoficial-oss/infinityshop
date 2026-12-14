@@ -1399,6 +1399,7 @@
   // DETECÇÃO AUTOMÁTICA DA LOGO NOS ARQUIVOS DA PASTA
   // ---------------------------------------------------------------------------
   function aplicarLogoValida(src) {
+    const cacheBustSrc = src.includes("?") ? src : `${src}?v=2`;
     document.querySelectorAll("[data-logo-img]").forEach((img) => {
       if (img.getAttribute("src") !== src) {
         img.setAttribute("src", src);
@@ -1407,7 +1408,7 @@
     ["siteFavicon", "siteShortcutIcon", "siteAppleIcon"].forEach((id) => {
       const link = document.getElementById(id);
       if (link) {
-        link.setAttribute("href", src);
+        link.setAttribute("href", cacheBustSrc);
       }
     });
   }
@@ -1669,7 +1670,7 @@
   });
 
   // ---------------------------------------------------------------------------
-  // RENDERIZAÇÃO DOS CARDS, CARROSSEL EM LOOP INFINITO E PAGINAÇÃO DINÂMICA
+  // RENDERIZAÇÃO DOS CARDS, CARROSSEL EM LOOP INFINITO E PAGINAÇÃO SEQUENCIAL
   // ---------------------------------------------------------------------------
   function buildProductCard(item) {
     const hasPromo = Boolean(item.promoPrice && String(item.promoPrice).trim());
@@ -1748,7 +1749,7 @@
     let pausado = false;
     const velocidade = 0.65;
 
-    const getGap = () => (window.innerWidth <= 900 ? 14 : 20);
+    const getGap = () => (window.innerWidth <= 900 ? 12 : 16);
 
     const getPasso = () => {
       const primeiro = track.querySelector(".product-card");
@@ -1876,36 +1877,49 @@
 
     nav.hidden = false;
 
-    let buttonsHtml = "";
-    for (let page = 1; page <= totalPages; page += 1) {
-      const activeClass = page === currentPage ? " is-active" : "";
-      buttonsHtml += `
-        <button
-          type="button"
-          class="page-num-btn${activeClass}"
-          data-page="${page}"
-          aria-label="Ir para parte ${page}"
-          ${page === currentPage ? 'aria-current="page"' : ""}
-        >
-          ${page}
-        </button>
-      `;
-    }
+    const isFirst = currentPage <= 1;
+    const isLast = currentPage >= totalPages;
 
     nav.innerHTML = `
       <span class="page-info">Parte ${currentPage} de ${totalPages}</span>
-      <div class="page-buttons">${buttonsHtml}</div>
+      <div class="page-buttons">
+        <button
+          type="button"
+          class="page-step-btn"
+          id="prevPageStepBtn"
+          ${isFirst ? "disabled" : ""}
+          aria-label="Voltar para a parte anterior"
+        >
+          ‹ Anterior
+        </button>
+        <button
+          type="button"
+          class="page-step-btn is-primary"
+          id="nextPageStepBtn"
+          ${isLast ? "disabled" : ""}
+          aria-label="Ir para a próxima parte"
+        >
+          Próxima parte ›
+        </button>
+      </div>
     `;
 
-    nav.querySelectorAll(".page-num-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const selected = Number(btn.getAttribute("data-page")) || 1;
-        if (selected !== currentPage) {
-          currentPage = selected;
-          renderCatalog(true);
-        }
+    const prevBtn = document.getElementById("prevPageStepBtn");
+    const nextBtn = document.getElementById("nextPageStepBtn");
+
+    if (prevBtn && !isFirst) {
+      prevBtn.addEventListener("click", () => {
+        currentPage -= 1;
+        renderCatalog(true);
       });
-    });
+    }
+
+    if (nextBtn && !isLast) {
+      nextBtn.addEventListener("click", () => {
+        currentPage += 1;
+        renderCatalog(true);
+      });
+    }
 
     if (shouldScroll) {
       const vitrine = document.getElementById("vitrine-produtos");

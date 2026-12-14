@@ -567,7 +567,7 @@ input {
   color: var(--white);
 }
 
-/* CARROSSEL EM LOOP INFINITO DE 3 CARDS — OFERTAS IMPERDÍVEIS */
+/* CARROSSEL EM LOOP INFINITO — OFERTAS IMPERDÍVEIS */
 #imperdiveisGrid {
   display: block;
   overflow: hidden;
@@ -578,13 +578,13 @@ input {
 .imperdiveis-track {
   display: flex;
   flex-wrap: nowrap;
-  gap: 20px;
+  gap: 16px;
   will-change: transform;
 }
 
 .imperdiveis-track .product-card {
-  flex: 0 0 calc((100% - 40px) / 3);
-  max-width: calc((100% - 40px) / 3);
+  flex: 0 0 calc((100% - 32px) / 3);
+  max-width: calc((100% - 32px) / 3);
   box-sizing: border-box;
 }
 
@@ -808,7 +808,7 @@ input {
   margin-top: 14px;
 }
 
-/* PAGINAÇÃO AUTOMÁTICA */
+/* PAGINAÇÃO SEQUENCIAL (PARTE POR PARTE) */
 .pagination-bar {
   margin-top: 28px;
   padding-top: 12px;
@@ -819,44 +819,48 @@ input {
 }
 
 .page-info {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--blue-deep);
 }
 
 .page-buttons {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
 }
 
-.page-num-btn {
-  min-width: 38px;
-  height: 38px;
-  padding: 0 10px;
+.page-step-btn {
+  height: 40px;
+  padding: 0 16px;
   border-radius: 10px;
   border: 1.5px solid var(--border-light);
   background: var(--white);
   color: var(--blue-deep);
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 800;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.page-num-btn:hover {
+.page-step-btn:hover:not(:disabled) {
   border-color: var(--orange-logo);
-  color: var(--orange-shopee);
-  transform: translateY(-1px);
+  background: var(--orange-shopee);
+  color: var(--white);
 }
 
-.page-num-btn.is-active {
+.page-step-btn.is-primary {
   background: linear-gradient(90deg, var(--orange-shopee), var(--orange-logo));
   border-color: var(--orange-shopee);
   color: var(--white);
   box-shadow: 0 6px 16px rgba(238, 77, 45, 0.24);
+}
+
+.page-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .empty-state {
@@ -962,107 +966,7 @@ input {
   text-align: center;
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 1024px) {
-  .products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .imperdiveis-track {
-    gap: 14px;
-  }
-
-  .imperdiveis-track .product-card {
-    flex: 0 0 calc((100% - 14px) / 2);
-    max-width: calc((100% - 14px) / 2);
-  }
-}
-
-@media (max-width: 768px) {
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: 72px;
-    left: 0;
-    right: 0;
-    background: var(--blue-deep);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px 4%;
-    gap: 14px;
-    border-bottom: 2px solid var(--orange-logo);
-    z-index: 70;
-  }
-
-  .main-nav.is-open {
-    display: flex;
-  }
-
-  .menu-toggle-btn {
-    display: grid;
-  }
-
-  .tiktok-pill {
-    display: none;
-  }
-
-  .banner-box {
-    aspect-ratio: 16 / 7.5;
-    max-height: 260px;
-  }
-
-  .avatar-ring-wrap {
-    margin-top: -38px;
-  }
-
-  .avatar-circle {
-    width: 96px;
-    height: 96px;
-  }
-
-  .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .product-content {
-    padding: 11px;
-  }
-
-  .product-title {
-    font-size: 0.86rem;
-  }
-
-  .product-desc {
-    font-size: 0.76rem;
-  }
-
-  .buy-now-btn {
-    padding: 9px 10px;
-    font-size: 0.74rem;
-  }
-
-  .footer-inner {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 680px) {
-  .product-zoom-dialog {
-    grid-template-columns: 1fr;
-    padding: 14px;
-    gap: 14px;
-  }
-}
-
-@media (max-width: 560px) {
-  .imperdiveis-track .product-card {
-    flex: 0 0 100%;
-    max-width: 100%;
-  }
-}
+/* BOTÃO FLUTUANTE WHATSAPP */
 .whatsapp-float-btn {
   position: fixed;
   right: 20px;
@@ -1084,4 +988,218 @@ input {
 .whatsapp-float-btn:hover {
   background: #1ebe5d;
   transform: translateY(-2px);
+}
+
+/* RESPONSIVIDADE MOBILE — TAMANHO NORMAL, BUSCA COMPACTA E NAVEGAÇÃO PARTE A PARTE */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .imperdiveis-track {
+    gap: 12px;
+  }
+
+  .imperdiveis-track .product-card {
+    flex: 0 0 calc((100% - 12px) / 2);
+    max-width: calc((100% - 12px) / 2);
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 118px;
+  }
+
+  .header-bar {
+    min-height: 60px;
+    gap: 10px;
+  }
+
+  .logo-circle-box {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .brand-text strong {
+    font-size: 0.84rem;
+  }
+
+  .brand-text span {
+    font-size: 0.66rem;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--blue-deep);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 4%;
+    gap: 12px;
+    border-bottom: 2px solid var(--orange-logo);
+    z-index: 70;
+  }
+
+  .main-nav.is-open {
+    display: flex;
+  }
+
+  .menu-toggle-btn {
+    display: grid;
+    width: 36px;
+    height: 36px;
+  }
+
+  .search-toggle-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tiktok-pill {
+    display: none;
+  }
+
+  .header-search-drawer {
+    padding: 8px 0 10px;
+  }
+
+  .search-drawer-inner input {
+    height: 38px;
+    font-size: 0.86rem;
+    padding: 0 12px;
+  }
+
+  .clear-search-btn {
+    height: 38px;
+    padding: 0 13px;
+    font-size: 0.82rem;
+  }
+
+  .profile-hero {
+    padding-top: 14px;
+  }
+
+  .banner-box {
+    aspect-ratio: 16 / 7.5;
+    max-height: 190px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .avatar-ring-wrap {
+    margin-top: -32px;
+    padding: 4px;
+  }
+
+  .avatar-circle {
+    width: 78px;
+    height: 78px;
+  }
+
+  .profile-copy h1 {
+    font-size: 1.45rem;
+  }
+
+  .profile-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .imperdiveis-section,
+  .vitrine-section {
+    padding-top: 28px;
+  }
+
+  .controls-toolbar {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .search-box-wrap input {
+    height: 40px;
+    font-size: 0.88rem;
+    padding: 0 12px;
+  }
+
+  .category-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    gap: 7px;
+  }
+
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-pill {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .imperdiveis-track .product-card {
+    flex: 0 0 calc((100% - 10px) / 2);
+    max-width: calc((100% - 10px) / 2);
+  }
+
+  .product-content {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .product-title {
+    font-size: 0.82rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .product-desc {
+    font-size: 0.72rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .buy-now-btn {
+    padding: 8px 8px;
+    font-size: 0.7rem;
+  }
+
+  .whatsapp-float-btn {
+    right: 14px;
+    bottom: 14px;
+    padding: 11px 15px;
+    font-size: 0.8rem;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .product-zoom-dialog {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 14px;
+  }
 }

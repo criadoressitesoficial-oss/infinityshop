@@ -567,7 +567,7 @@ input {
   color: var(--white);
 }
 
-/* CARROSSEL EM LOOP INFINITO — OFERTAS IMPERDÍVEIS */
+/* CARROSSEL EM LOOP INFINITO DE 3 CARDS — OFERTAS IMPERDÍVEIS */
 #imperdiveisGrid {
   display: block;
   overflow: hidden;
@@ -578,16 +578,15 @@ input {
 .imperdiveis-track {
   display: flex;
   flex-wrap: nowrap;
-  gap: 16px;
+  gap: 20px;
   will-change: transform;
 }
 
 .imperdiveis-track .product-card {
-  flex: 0 0 calc((100% - 32px) / 3);
-  max-width: calc((100% - 32px) / 3);
+  flex: 0 0 calc((100% - 40px) / 3);
+  max-width: calc((100% - 40px) / 3);
   box-sizing: border-box;
 }
-
 /* GRID DE CARDS (2 COLUNAS NO CELULAR, 4 NO DESKTOP) */
 .products-grid {
   display: grid;

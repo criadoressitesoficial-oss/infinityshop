@@ -1749,7 +1749,7 @@
     let pausado = false;
     const velocidade = 0.65;
 
-    const getGap = () => (window.innerWidth <= 900 ? 12 : 16);
+    const getGap = () => (window.innerWidth <= 900 ? 20:getGap);
 
     const getPasso = () => {
       const primeiro = track.querySelector(".product-card");

@@ -1374,7 +1374,320 @@
       affiliateLink: "https://s.shopee.com.br/6q2qOWiDTx",
       badge: "Destaque",
       imperdivel: true
+    },
+    {
+      id: 115,
+      name: "Jogo de Panelas Antiaderente Teflon Lisboa 10 Pçs Panela de Pressão Fechamento Externo",
+      description: "Conjunto Lisboa com 10 peças em revestimento antiaderente Teflon, incluindo panela de pressão com fechamento externo para mais segurança e praticidade na cozinha.",
+      image: "./produto115.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/4fylCBE4J7",
+      badge: "Destaque",
+      imperdivel: true
+    },
+    {
+      id: 116,
+      name: "Kit 10 Peças Jogo de Panelas Conjunto com Panela de Pressão 4,5 litros Leiteira e Talhares Alumínio Extra Forte",
+      description: "Kit completo em alumínio extra forte com 10 peças, incluindo panela de pressão de 4,5L, leiteira e talheres para o dia a dia.",
+      image: "./produto116.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/1qeZonKMUB",
+      badge: "Oferta",
+      imperdivel: true
+    },
+    {
+      id: 117,
+      name: "Jogo De Panelas 10 Peças Antiaderente Conjunto Frigideira Fervedor tampa de vidro Cor Coffee Cappuccino Kit Talheres",
+      description: "Conjunto antiaderente de 10 peças na cor Coffee Cappuccino com frigideira, fervedor, tampas de vidro e kit de talheres.",
+      image: "./produto117.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/6fjpwdCNKn",
+      badge: "Novidades",
+      imperdivel: false
+    },
+    {
+      id: 118,
+      name: "Jogo De Panelas 10 Peças Antiaderente Conjunto com Tampas de Vidro e Kit de Utensílios Marfim",
+      description: "Jogo de panelas antiaderente de 10 peças na cor marfim com tampas de vidro e kit de utensílios para equipar a cozinha com elegância.",
+      image: "./produto118.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/9ARAvU9BIT",
+      badge: "Destaque",
+      imperdivel: false
+    },
+    {
+      id: 119,
+      name: "Conjuntos de Panelas Antiaderente, 8, 10 ou 11 Peças, Escolha seu kit",
+      description: "Conjunto de panelas antiaderentes disponível em versões de 8, 10 ou 11 peças para escolher o kit ideal para sua rotina.",
+      image: "./produto119.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/4VfLMy8DIf",
+      badge: "Mais procurados",
+      imperdivel: true
+    },
+        {
+      id: 120,
+      name: "Relógio Inteligente Para Homens Mulheres Esporte À Prova Dwaterproof Água Fitness Bluetooth Digital Smartwatch iOS Android",
+      description: "Smartwatch esportivo resistente à água com monitoramento fitness e conexão Bluetooth compatível com iOS e Android.",
+      image: "./produto120.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Tecnologia",
+      affiliateLink: "https://s.shopee.com.br/5qAk3CLdkJ",
+      badge: "Destaque",
+      imperdivel: true
+    },
+    {
+      id: 121,
+      name: "Novo Kit de Brilho para Lábios New Water Glos, 3 Peças, Hidratante de Longa Duração, Bálsamo para Lábios, Reparo",
+      description: "Kit com 3 glosses hidratantes New Water Gloss de longa duração que dão brilho intenso e ajudam no cuidado dos lábios.",
+      image: "./produto121.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Beleza",
+      affiliateLink: "https://s.shopee.com.br/3VmpHF02fA",
+      badge: "Novidades",
+      imperdivel: false
+    },
+    {
+      id: 122,
+      name: "Unidades de Marmitas PotesTravas Laterais hermeticas - Livres de BPA Alimentos organiza congelador - KAZIVA",
+      description: "Potes herméticos livres de BPA com travas laterais seguras da Kaziva para marmitas e organização de geladeira ou freezer.",
+      image: "./produto122.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/8Ks52J7rJG",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 123,
+      name: "Kit 4 Xícara/Caneca 120ml Café Capivara Chá Presente Divertido",
+      description: "Kit com 4 xícaras de 120ml com estampa temática de capivara, ideal para café, chá e presentes criativos.",
+      image: "./produto123.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/8VBVEivjay",
+      badge: "Novidades",
+      imperdivel: false
+    },
+    {
+      id: 124,
+      name: "Kit Churrasco 9 peças Personalizado Estojo Tábua Faca Garfo Nome Time Logo",
+      description: "Kit churrasco completo com 9 peças em estojo e opção de personalização com nome, time ou logo.",
+      image: "./produto124.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/60UAGBpxJK",
+      badge: "Destaque",
+      imperdivel: true
+    },
+    {
+      id: 125,
+      name: "Kit Tabua De Carnes para Churrasco Rustica Com Gaveta E Garras Urso Tridente",
+      description: "Tábua rústica para churrasco equipada com gaveta coletora, garras de urso e tridente para servir cortes com praticidade.",
+      image: "./produto125.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/2gDiI99QPj",
+      badge: "Oferta",
+      imperdivel: true
+    },
+    {
+      id: 126,
+      name: "Frigideira Antiaderente de Alumínio Revestimento Cerâmico Premium Funda Cabo Madeira Não Gruda",
+      description: "Frigideira funda em alumínio com revestimento cerâmico antiaderente e cabo estilo madeira para preparar receitas sem grudar.",
+      image: "./produto126.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/AKd9QHWhzT",
+      badge: "Mais procurados",
+      imperdivel: false
+    },
+    {
+      id: 127,
+      name: "Kit 7 Potes Hermético 3 Tamanhos Acrílico Armazenar Alimento vedação praticidade organização",
+      description: "Kit com 7 potes herméticos em acrílico distribuídos em 3 tamanhos com vedação eficiente para organizar mantimentos.",
+      image: "./produto127.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/1LiKk81tya",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 128,
+      name: "Garrafa Inox Térmica Com Capinha Protetora De Silicone Antiderrapante",
+      description: "Garrafa térmica em aço inox com capinha protetora de silicone antiderrapante para manter sua bebida na temperatura ideal.",
+      image: "./produto128.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/3g6FWgdlTS",
+      badge: "Destaque",
+      imperdivel: false
+    },
+    {
+      id: 129,
+      name: "Kit 20 Tela Ralo Protetora Filtro Adesivo Para Ralo Banheiro Cozinha Quintal Coletor De Cabelo Ant Inseto",
+      description: "Kit com 20 telas adesivas descartáveis para ralo que retêm cabelos, evitam entupimentos e bloqueiam a passagem de insetos.",
+      image: "./produto129.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/A00JR5HZzl",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 130,
+      name: "Caminha Redonda, com almofada de coração Rosa Cama Pet Londres Fresquinha Gato",
+      description: "Caminha pet redonda macia acompanhada de almofada de coração rosa para o conforto e descanso de cães e gatos.",
+      image: "./produto130.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Casa e decoração",
+      affiliateLink: "https://s.shopee.com.br/5qAkTV0HPV",
+      badge: "Novidades",
+      imperdivel: false
+    },
+    {
+      id: 131,
+      name: "Máscara Facial 3 em 1 com Efeito Clareador + Ácido Hialurônico 90g - Clear Beuaty",
+      description: "Máscara facial 3 em 1 Clear Beauty de 90g com ácido hialurônico para hidratação, uniformização e cuidado diário da pele.",
+      image: "./produto131.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Beleza",
+      affiliateLink: "https://s.shopee.com.br/2BHS6ovR86",
+      badge: "Destaque",
+      imperdivel: false
+    },
+    {
+      id: 132,
+      name: "Lixeira Sensor Movimento Automático Inteligente Recarregavel Toque Cesto Lixo Casa 12/17Litros e Lixeira de Pilha AA 20L",
+      description: "Lixeira inteligente com abertura automática por sensor de movimento e toque, disponível em opções recarregáveis ou à pilha.",
+      image: "./produto132.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/2qX8u6I13Q",
+      badge: "Oferta",
+      imperdivel: true
+    },
+    {
+      id: 133,
+      name: "Centrífuga de Salada 3L Manual Secagem Rápida Sem Esforço Ideal para Folhas e Hortaliças Cozinha",
+      description: "Centrífuga manual de 3 litros para secar folhas, verduras e hortaliças com rapidez e praticidade na cozinha.",
+      image: "./produto133.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/1LiL7Q8Znw",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 134,
+      name: "Macacao Feminino Decotado Alcinha 2 Fendas Pantalona",
+      description: "Macacão feminino modelo pantalona com decote, alcinhas e duas fendas laterais para um visual leve e elegante.",
+      image: "./produto134.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Moda e acessórios",
+      affiliateLink: "https://s.shopee.com.br/AAJjdjdKQh",
+      badge: "Destaque",
+      imperdivel: false
+    },
+    {
+      id: 135,
+      name: "Kit Wella Invigo Nutri Enrich (3 Produtos) Original",
+      description: "Kit capilar original Wella Professionals Invigo Nutri-Enrich com 3 produtos para nutrição profunda, brilho e maciez.",
+      image: "./produto135.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Beleza",
+      affiliateLink: "https://s.shopee.com.br/8AYfG90S7v",
+      badge: "Mais procurados",
+      imperdivel: true
+    },
+    {
+      id: 136,
+      name: "Pano Multiuso Perfex Inoven 600 Panos Rolo Bobina 240m 20x40cm Alta Absorção Profissional",
+      description: "Bobina econômica Inoven com 600 panos multiuso picotados (20x40cm) de alta absorção para limpeza doméstica ou profissional.",
+      image: "./produto136.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/8VBVeoFdi2",
+      badge: "Achadinho",
+      imperdivel: false
+    },
+    {
+      id: 137,
+      name: "Pote Vidro Âmbar Hermético Decor Afeto Coração",
+      description: "Pote decorativo em vidro âmbar com fechamento hermético e detalhe de coração para organizar e decorar com charme.",
+      image: "./produto137.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Casa e decoração",
+      affiliateLink: "https://s.shopee.com.br/7KzYGnLBFx",
+      badge: "Novidades",
+      imperdivel: false
+    },
+    {
+      id: 138,
+      name: "Tábua De Corte 304 Aço Inoxidável Antibacteriana À Prova De Mofo 46 cm tábua de cozinha",
+      description: "Tábua de corte de 46cm em aço inoxidável 304 higiênica, resistente, fácil de lavar e à prova de mofo.",
+      image: "./produto138.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Cozinha",
+      affiliateLink: "https://s.shopee.com.br/2VuIdICxjC",
+      badge: "Destaque",
+      imperdivel: true
+    },
+    {
+      id: 139,
+      name: "Tênis de Corrida Ultraleves Profissionais com Placa de Carbono na Sola Completa para Maratona, Masculinos e Femininos SO",
+      description: "Tênis esportivo ultraleve unissex com placa de carbono na sola para treinos de velocidade, rodagem e corridas.",
+      image: "./produto139.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Moda e acessórios",
+      affiliateLink: "https://s.shopee.com.br/4fynDkoGTy",
+      badge: "Oferta",
+      imperdivel: true
+    },
+    {
+      id: 140,
+      name: "Mop Giratório 360 Cabo 150cm Inox Com Rodas Balde Centrífuga Esfregão Spin Limpeza Porcelanato",
+      description: "Mop giratório 360° com cabo inox de 150cm e balde centrífuga com rodinhas para limpeza prática de pisos e porcelanatos.",
+      image: "./produto140.jpg",
+      price: "",
+      promoPrice: "",
+      category: "Utilidades domésticas",
+      affiliateLink: "https://s.shopee.com.br/4fynDphqSJ",
+      badge: "Mais procurados",
+      imperdivel: true
     }
+
   ];
 
   const catalog = Array.isArray(PRODUCTS) ? PRODUCTS : [];
@@ -1749,7 +2062,7 @@
     let pausado = false;
     const velocidade = 0.65;
 
-    const getGap = () => (window.innerWidth <= 900 ? 20:getGap);
+    const getGap = () => (window.innerWidth <= 900 ? 12 : 20);
 
     const getPasso = () => {
       const primeiro = track.querySelector(".product-card");
